@@ -528,3 +528,13 @@ void* func_001FE840(u8* self, s32 key, s32 kind, s32 context)
     *(s32*)(node + 0x60) = kind;
     return node;
 }
+
+void func_001FC338(void* unused, s32 value, s32 count, u8** entries)
+{
+    for (s32 i = 0; i < count; ++i) {
+        u8* object = entries[i];
+        u8* table = *(u8**)(object + 0xC);
+        typedef void (*Call)(u8*, s32);
+        (*(Call*)(table + 0xEC))(object + *(s16*)(table + 0xE8), value);
+    }
+}
