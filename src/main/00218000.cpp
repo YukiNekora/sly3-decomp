@@ -309,3 +309,13 @@ void func_00217F10(Group_217F10* self, s32 group, s32 a, s32 b, s32 c)
         entry->zero = 0;
     }
 }
+
+extern void func_00215FD0(void*, s32);
+extern void func_001F4DD8(void*, void*, s32, f32);
+extern f32 D_00325CBC;
+void func_00218BA0(void* self) {
+    func_00215FD0(self, 3);
+    func_001F4DD8(self, self, -1, D_00325CBC);
+    func_002159D8(self, 7);
+    func_0021A450((u8*)D_00468D24, (s32)self);
+}
