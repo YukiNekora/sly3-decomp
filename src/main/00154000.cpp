@@ -650,3 +650,26 @@ void func_00154AB8(u8* self)
         }
     }
 }
+
+typedef unsigned int Value_154C80 __attribute__((mode(TI)));
+extern void func_00241338(void*, f32);
+extern void func_00272628(void*, s32);
+extern void func_002734E8(void*, s32);
+
+struct Dispatch_154C80 {
+    u8 pad[0x318];
+    s16 offset;
+    u16 pad31A;
+    void (*invoke)(u8*, s32);
+};
+
+void func_00154C80(u8* self, void* object, Value_154C80 value)
+{
+    func_00241338(object, 0.25f);
+    *(void**)(self + 0x12A0) = object;
+    *(Value_154C80*)(self + 0x1380) = value;
+    func_00272628(self + 0x1290, 0);
+    Dispatch_154C80* table = *(Dispatch_154C80**)(self + 0xC);
+    table->invoke(self + table->offset, 7);
+    func_002734E8(self + 0x1290, 7);
+}
