@@ -399,3 +399,29 @@ void func_001C04E8(u8* self, Vec_1C04E8 value)
     buffer[1] = value;
     func_001C0538((s32)self, (s32)buffer);
 }
+
+struct Dispatch_1C9988 {
+    u8 pad0[0xD0];
+    s16 adjustment;
+    u16 pad1;
+    float* (*query)(void*);
+};
+
+struct State_1C9988 {
+    u8 pad0[0xC];
+    Dispatch_1C9988* dispatch;
+    u8 pad1[0x18];
+    u64 flags;
+};
+
+float func_001C9988(State_1C9988* self)
+{
+    float* result;
+    if (self->flags & 0x1000000000000000ULL) {
+        Dispatch_1C9988* dispatch = self->dispatch;
+        result = dispatch->query((u8*)self + dispatch->adjustment);
+    } else {
+        result = 0;
+    }
+    return result != 0 ? *result : -1.0f;
+}
