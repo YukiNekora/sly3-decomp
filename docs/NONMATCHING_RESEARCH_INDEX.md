@@ -503,3 +503,11 @@ into `src/`.
   two word positions due to scheduling of the index addition and subtraction.
 - `func_002539E0` — Visits 26 records. Both regions differ in eight
   word positions around the loop branch and its delay slot.
+
+- `func_0021D948` — Initializes a group of records. Both regions differ in three
+  of 37 words: the initial global address and float constant are loaded in a
+  different order.
+- `func_00198798` — Initializes float and integer fields. Both regions differ
+  in nine of 30 words as the integer stores move ahead of the float stores.
+- `func_00151C98` — Searches a bounded list. Both regions differ in 22 of 30
+  words; the loop uses different registers and scheduling and is one word longer.
