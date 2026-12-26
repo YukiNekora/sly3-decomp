@@ -406,3 +406,15 @@ void func_001E8288()
         func_001E7228(node);
     }
 }
+
+extern void func_0024AEF8(u8*, u8*, s32, u8*);
+
+u8* func_001EB288(u8* self, u8* source)
+{
+    s32 values[4];
+    s32 count = *(s32*)(source + 0x16E0);
+    for (s32 i = 0; i < count; ++i)
+        values[i] = *(s32*)(source + 0x16B0 + i * 0xC);
+    func_0024AEF8(self, (u8*)*(s32*)(source + 0x16E0), 0x2002, (u8*)values);
+    return self;
+}
