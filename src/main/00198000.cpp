@@ -482,3 +482,17 @@ void func_0019A030(u8* self)
             func_00199118(self, entry, 0, 0);
     }
 }
+
+extern s32 D_00475480;
+extern void func_0019F5F8(s32, u8*);
+extern void func_0023BBE0(void*);
+extern void func_0019BB00(void*, s32, s32);
+void func_0019B600(u8* self)
+{
+    s32 active = 1;
+    if (*(f32*)(self + 0x1D4) == 0.0f) active = 0;
+    if (active)
+        func_0019F5F8((s32)&D_00475480, self);
+    func_0023BBE0(self);
+    func_0019BB00(self, 0, 0);
+}

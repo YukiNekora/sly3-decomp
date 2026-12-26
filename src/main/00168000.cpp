@@ -498,3 +498,19 @@ void func_00169D98(s32* self)
         }
     }
 }
+
+extern f32 D_0036BB98;
+extern void func_002413E0(u8*, f32);
+extern void func_002412C8(u8*, f32);
+void func_00169A30(u8* self)
+{
+    u8* object = *(u8**)(self + 0x13C);
+    *(f32*)(self + 0x144) = D_0036BB98;
+    if (object) {
+        u8* table = *(u8**)(object + 0xC);
+        typedef void (*Call)(u8*);
+        (*(Call*)(table + 0x44))(object + *(s16*)(table + 0x40));
+        func_002413E0(*(u8**)(self + 0x13C), 1.0f);
+        func_002412C8(*(u8**)(self + 0x13C), 0.6f);
+    }
+}

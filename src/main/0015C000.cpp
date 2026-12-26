@@ -596,3 +596,18 @@ void func_0015F528(u8* self)
     u8* state = *(u8**)(self + 0x17E8);
     if (state) *(s32*)(state + 0x19C) = 4;
 }
+
+extern s32 func_001C7938();
+void func_0015CD50(u8* self)
+{
+    func_001C7938();
+    u32 mode = *(u32*)(self + 0x120);
+    if (mode - 1 < 2 && *(s32*)(self + 0x244)) {
+        *(s32*)(self + 0x23C) = 0;
+        u8* table = *(u8**)(self + 0xC);
+        typedef void (*Call)(u8*, s32, s32, s32, s32, s32);
+        (*(Call*)(table + 0x1C))(self + *(s16*)(table + 0x18), 9, 0, 0, 0, 0);
+    }
+    extern void func_0015BEF8(void*);
+    func_0015BEF8(self + 0x120);
+}
