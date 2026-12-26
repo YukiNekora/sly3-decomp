@@ -538,3 +538,10 @@ into `src/`.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0028FF70`](../nonmatching/func_0028FF70.cpp) | US and PAL each differ in 10 of 25 words. Matrix copy and zero stores use different registers and scheduling. Unlinked; five source forms tried. |
+
+## State record update candidates
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0027C278`](../nonmatching/func_0027C278.cpp) | US and PAL differ in two of 31 word positions: the save of s2 and the move into s1 are exchanged. Unlinked after ten source and flag attempts. |
+| [`func_00206F58`](../nonmatching/func_00206F58.cpp) | The same record update uses a different loop induction and prologue under this file's flags. Unlinked; the US check differs in 24 of 31 positions. |
