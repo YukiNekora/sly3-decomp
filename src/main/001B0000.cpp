@@ -197,3 +197,20 @@ void func_001B0C70(u8* self, s32 value, u32* out) {
 struct Table_001B2038 {u8 pad[0x120];s16 off;u8 pad2[2]; f32*(*call)(void*);}; struct Object_001B2038 {u8 pad[12];Table_001B2038* t;}; struct State_001B2038 {u8 pad[0x19F4]; Object_001B2038* obj;};
 extern f32 func_002A3EE8(f32,f32);
 f32 func_001B2038(State_001B2038* p){Object_001B2038* obj=p->obj; f32* r=obj->t->call((u8*)obj+obj->t->off);return func_002A3EE8(r[1],r[0]);}
+
+typedef long long Quad_1B0450 __attribute__((vector_size(16)));
+extern Quad_1B0450 func_0011FD70(f32, f32, f32);
+
+struct Dispatch_1B0450 {
+    u8 pad[0x140];
+    s16 offset;
+    u16 pad142;
+    void (*invoke)(u8*, Quad_1B0450);
+};
+
+void func_001B0450(u8* self)
+{
+    Quad_1B0450 value = func_0011FD70(*(f32*)(self + 0x1BC), 1000.0f, 0.0f);
+    Dispatch_1B0450* table = *(Dispatch_1B0450**)(self + 0xC);
+    table->invoke(self + table->offset, value);
+}
