@@ -296,3 +296,17 @@ u8* func_0028AFC0(u8* self,s32 mode)
     }
     return slot;
 }
+
+void func_0028AF48(u8* self)
+{
+    if (*(u32*)(self + 0x690) < 8) {
+        u8* slot = self + 0x698 + *(s32*)(self + 0x690) * 0x54;
+        *(f32*)(slot + 0x20) = 1.0f;
+        *(f32*)(slot + 0x24) = 1.0f;
+        *(s32*)(self + 0x694) = *(s32*)(self + 0x690);
+        ++*(s32*)(self + 0x690);
+        u8* result = (u8*)func_0028A480(self, 0, 2);
+        *(s32*)(result + 0x10) = 0;
+        *(Quad_28A558*)(result + 0x20) = D_00317530;
+    }
+}
