@@ -2534,6 +2534,8 @@ func_001CFB40	func_001CFEE0	match
 func_001CFB90	func_001CFF30	match
 func_001CFC10	func_001CFFB0	match
 func_001CFC98	func_001D0038	match
+func_001CFD18	func_001D00B8	match
+func_001CFD80	func_001D0120	match
 func_001CFDE8	func_001D0188	match
 func_001CFDF8	func_001D0198	match
 func_001D0058	func_001D03F8	match
