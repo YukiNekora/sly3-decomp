@@ -349,3 +349,14 @@ s32 func_001A9370(u8* self, s32 index)
     }
     return 0;
 }
+
+struct Values_1A8FB8 { u32 pad[0x41C]; f32 values[16]; };
+u32 func_001A8FB8(Values_1A8FB8* self, u32 mask, f32 limit) {
+    u32 result = 0;
+    f32 base = D_0036BB98;
+    for (s32 i = 0, bit = 1; i < 16; ++i, bit <<= 1) {
+        if ((mask & bit) && base - self->values[i] <= limit)
+            result |= bit;
+    }
+    return result;
+}

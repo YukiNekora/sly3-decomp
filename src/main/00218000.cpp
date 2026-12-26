@@ -319,3 +319,23 @@ void func_00218BA0(void* self) {
     func_002159D8(self, 7);
     func_0021A450((u8*)D_00468D24, (s32)self);
 }
+
+struct Entry_21A720 { u32 pad[0x146]; u32 flag; };
+struct List_21A720 {
+    u32 pad0[16];
+    Entry_21A720* primary;
+    Entry_21A720* entries[5];
+    s32 count;
+    u32 pad1[20];
+    u32 active;
+};
+s32 func_0021A720(void* ptr) {
+    List_21A720* self = (List_21A720*)ptr;
+    s32 result = 0;
+    for (s32 i = 0; i < self->count; ++i) {
+        Entry_21A720* entry = self->entries[i];
+        if ((entry != self->primary || self->active) && !entry->flag)
+            ++result;
+    }
+    return result;
+}
