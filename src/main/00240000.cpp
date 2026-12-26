@@ -492,3 +492,13 @@ void func_00241460(u8* self, f32 value)
     }
     *(f32*)(self + 0x108) = value;
 }
+
+struct __attribute__((packed)) Pair_241B18 { u64 value; };
+extern u8* func_00241AD8();
+void func_00241B18(void* unused, s32 value, Pair_241B18* source)
+{
+    u8* object = func_00241AD8();
+    *(s32*)(object + 0x10) = value;
+    if (source)
+        *(Pair_241B18*)(object + 0x14) = *source;
+}
