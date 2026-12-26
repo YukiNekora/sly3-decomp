@@ -699,3 +699,19 @@ void func_00239708(u8* self)
                        (*(s32**)(self + 0x64))[2]);
     }
 }
+
+void func_00238908(u8* self)
+{
+    s32 index = *(s32*)(self + 4) - 1;
+    if (index >= 0) {
+        s32 offset = index * 4;
+        do {
+            --index;
+            u8* item = *(u8**)(self + offset + 8);
+            u8* table = *(u8**)(item + 0xC);
+            typedef void (*Call)(void*);
+            (*(Call*)(table + 0x7C))(item + *(s16*)(table + 0x78));
+            offset = index * 4;
+        } while (index >= 0);
+    }
+}
