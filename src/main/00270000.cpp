@@ -406,3 +406,19 @@ s32 func_00273F68(u8* self, s32 key, s32 type)
     }
     return found ? found->value != 0 : -1;
 }
+
+struct KeyEntry_273E48 { s32 a, b, c; };
+struct Table_273E48 { u8 pad[0x168]; s32 count; KeyEntry_273E48 entries[4]; };
+void func_00273E48(Table_273E48* self, s32 a, s32 b, s32 c)
+{
+    for (s32 i = 0; i < self->count; ++i) {
+        KeyEntry_273E48* entry = &self->entries[i];
+        if (entry->a == a && entry->b == b && entry->c == c) return;
+    }
+    if ((u32)self->count < 4) {
+        KeyEntry_273E48* entry = &self->entries[self->count++];
+        entry->a = a;
+        entry->b = b;
+        entry->c = c;
+    }
+}
