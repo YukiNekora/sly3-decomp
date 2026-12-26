@@ -399,3 +399,47 @@ void func_0015B640(u8* self, u8* item)
         func_0011B028(list, item);
     }
 }
+
+extern void func_00238A38(u8*);
+extern void func_002389C0(u8*);
+extern void func_00238AB8(u8*);
+extern f32 D_0036BB98;
+void func_00158CE8(u8* self, s32 state)
+{
+    s32 old = *(s32*)(self + 0x30);
+    if (state != old) {
+        if (old == 2)
+            func_00238A38(self);
+        *(s32*)(self + 0x30) = state;
+        *(f32*)(self + 0x34) = D_0036BB98;
+        switch (state) {
+        case 2:
+            func_002389C0(self);
+            *(s32*)(self + 0x3C) = 1;
+            break;
+        case -1:
+            func_00238AB8(self);
+            break;
+        }
+    }
+}
+
+void func_001591E8(u8* self, s32 state)
+{
+    s32 old = *(s32*)(self + 0x30);
+    if (state != old) {
+        if (old == 2)
+            func_00238A38(self);
+        *(s32*)(self + 0x30) = state;
+        *(f32*)(self + 0x34) = D_0036BB98;
+        switch (state) {
+        case 2:
+            func_002389C0(self);
+            *(s32*)(self + 0x3C) = 1;
+            break;
+        case -1:
+            func_00238AB8(self);
+            break;
+        }
+    }
+}
