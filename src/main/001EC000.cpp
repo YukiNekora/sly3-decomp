@@ -411,3 +411,35 @@ Quad_001EE7F8 func_001EE7F8(u8* p)
     }
     return out;
 }
+
+extern f32 D_00324E68, D_00324E6C, D_0036BB98;
+extern f32 func_0011E940(f32, f32);
+void func_001EFC10(u8* self)
+{
+    if (*(f32*)(self + 0x30) < D_00324E68)
+        return;
+    u8* object = *(u8**)(self + 0x10);
+    f32 value = *(f32*)(object + 0x308);
+    if (value == D_00324E68) {
+        *(f32*)(self + 0x30) = D_00324E68;
+    } else {
+        f32 base = D_0036BB98;
+        f32 result = func_0011E940(value, *(f32*)(object + 0x30C));
+        *(f32*)(self + 0x30) = base + result;
+    }
+}
+
+void func_001EFC88(u8* self)
+{
+    if (*(f32*)(self + 0x34) < D_00324E6C)
+        return;
+    u8* object = *(u8**)(self + 0x10);
+    f32 value = *(f32*)(object + 0x310);
+    if (value == D_00324E6C) {
+        *(f32*)(self + 0x34) = D_00324E6C;
+    } else {
+        f32 base = D_0036BB98;
+        f32 result = func_0011E940(value, *(f32*)(object + 0x314));
+        *(f32*)(self + 0x34) = base + result;
+    }
+}
