@@ -381,3 +381,14 @@ s32 func_00226770(u8* self,s32 key)
     }
     return result;
 }
+
+extern f32 D_00326430;
+s32 func_00226578(u8* self) {
+    s32 result = 0;
+    if (*(f32*)(self + 0x88) != D_00326430) {
+        f32 value = func_00226458(*(char**)(self + 0x14));
+        if (value < *(f32*)(self + 0x88))
+            result = 1;
+    }
+    return result;
+}

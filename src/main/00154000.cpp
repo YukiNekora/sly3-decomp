@@ -673,3 +673,15 @@ void func_00154C80(u8* self, void* object, Value_154C80 value)
     table->invoke(self + table->offset, 7);
     func_002734E8(self + 0x1290, 7);
 }
+
+extern f32 D_003205AC;
+void func_00155270(u8* self, s32 value, u8* object) {
+    if (object == *(u8**)(self + 0x11D0) && value == *(s32*)(self + 0x11D4))
+        return;
+    *(s32*)(self + 0x11D4) = value;
+    *(u8**)(self + 0x11D0) = object;
+    if (object && *(f32*)(self + 0x121C) != D_003205AC) {
+        *(s32*)(self + 0x1218) = 1;
+        func_00155308(self);
+    }
+}
