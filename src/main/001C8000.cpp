@@ -451,3 +451,20 @@ void func_001C88D8(u8* self, s32 value)
         (*(Call*)(info + 0x154))(item + *(s16*)(info + 0x150), value);
     }
 }
+
+extern void func_001F4548();
+extern void func_001CAC30(u8*, s32);
+void func_001CAAC0(u8* self, s32 value)
+{
+    func_001F4548();
+    if (value == -1) {
+        s32 mode = *(s32*)(self + 0x1B4);
+        if (mode < 6) {
+            if (mode >= 4) {
+                func_001CAC30(self, 5);
+                return;
+            }
+        }
+        func_001CAC30(self, 0);
+    }
+}

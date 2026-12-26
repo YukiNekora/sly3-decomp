@@ -485,3 +485,11 @@ into `src/`.
 
 - `func_001F79A0` — Initializes float fields. Both regions differ in four of 32 words: the constants match, but four stores are in a different order.
 - `func_0020D348` — Initializes a value and its complement. Both regions differ in ten of 22 word positions due to scheduling around the subtraction and quad store.
+
+- `func_00180A30` — Scales a value using a lookup entry or a fallback
+  integer. Both regions differ in eight of 22 word positions; the float
+  conversion and branch scheduling differ with the source window flags.
+- `func_001D5AB8` — Clears three object fields and updates a state
+  index. Both regions differ in 13 of 23 word positions: the compiler
+  folds the object field addresses into stores instead of computing the
+  intermediate address used by retail.

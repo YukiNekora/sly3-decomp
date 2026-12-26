@@ -326,3 +326,17 @@ void func_00253A28(u8* self)
     func_002539E0(self,self+0xAE0);
     func_002539E0(self,self+0xC80);
 }
+
+typedef u32 Quad_251AD0 __attribute__((mode(TI)));
+extern void func_001C0F18(void*, void*, Quad_251AD0);
+extern s32 func_001BADC0();
+void func_00251AD0(u8* self)
+{
+    if (*(s32*)(self + 0x4C8) && func_001BADC0()) {
+        u8* object = *(u8**)(self + 0x218);
+        if (!(*(u64*)(*(u8**)(object + 0x4C) + 0x120) &
+              0x2000000000000000ULL))
+            func_001C0F18(*(void**)(self + 0x4CC), *(void**)(object + 0x40),
+                          *(Quad_251AD0*)(object + 0x60));
+    }
+}
