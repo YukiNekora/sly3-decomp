@@ -580,3 +580,11 @@ into `src/`.
 | [`func_0024BF20`](../nonmatching/func_0024BF20.cpp) | Loop induction and conditional branch scheduling differ. Remains unlinked. |
 | [`func_00250290`](../nonmatching/func_00250290.cpp) | The initial branch and range checks are scheduled differently. Remains unlinked. |
 | [`func_001D2820`](../nonmatching/func_001D2820.cpp) | The copy loop is eight bytes longer and uses different induction registers. Remains unlinked. |
+
+## Classification and table deletion
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0029CD88`](../nonmatching/func_0029CD88.cpp) | Float classification branches and mask loads differ. Remains unlinked. |
+| [`func_00273ED0`](../nonmatching/func_00273ED0.cpp) | Table deletion differs in count and stride register allocation. Remains unlinked. |
+| [`func_0023FE38`](../nonmatching/func_0023FE38.cpp) | Mask loads and loop branch scheduling differ. Remains unlinked. |
