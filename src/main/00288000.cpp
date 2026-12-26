@@ -310,3 +310,18 @@ void func_0028AF48(u8* self)
         *(Quad_28A558*)(result + 0x20) = D_00317530;
     }
 }
+
+typedef unsigned int Quad_28B500 __attribute__((mode(TI)));
+extern Quad_28B500 func_0028B440(Quad_28B500, Quad_28B500);
+extern void func_0028B640(void*, s32, s32, Quad_28B500);
+extern void func_00291E8C(void*, void*, s32);
+
+void* func_0028B500(void* out, s32 first, s32 second,
+                    Quad_28B500 left, Quad_28B500 right)
+{
+    Quad_28B500 matrix[4];
+    Quad_28B500 value = func_0028B440(left, right);
+    func_0028B640(matrix, first, second, value);
+    func_00291E8C(out, matrix, 0x40);
+    return out;
+}
