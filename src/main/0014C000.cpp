@@ -474,3 +474,30 @@ void func_0014D388(u8* self)
     else
         *(s32*)(self + 0x3C) = link | 2;
 }
+
+struct Request_14F1C8 {
+    void* type;
+    s32 tag;
+    s32 count;
+    s32 value;
+    s32 limit;
+};
+
+extern void* func_002BC4B8(void*);
+extern s32 func_0014EF98(void*, s32, Request_14F1C8*);
+extern u8 D_00353C48[];
+
+s32 func_0014F1C8(void* self, s32 count, s32 tag)
+{
+    if (count != 0) {
+        Request_14F1C8 request;
+        func_002BC4B8(&request);
+        request.type = D_00353C48;
+        request.tag = tag;
+        request.limit = count;
+        request.count = count;
+        request.value = 0;
+        return func_0014EF98(self, count, &request);
+    }
+    return 0;
+}
