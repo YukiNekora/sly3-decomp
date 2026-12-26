@@ -482,3 +482,6 @@ into `src/`.
 - `func_00258F38` — Initializes five float fields. Keeping the two global values in locals reduces the comparison to 11 of 22 differing word positions in both regions; the constant loads and stores still move.
 
 - `func_00170EE0` — Polls a state and compares its result with a table entry. Both regions differ in two of 32 words: the compiler adds the table base into the index register rather than the address register.
+
+- `func_001F79A0` — Initializes float fields. Both regions differ in four of 32 words: the constants match, but four stores are in a different order.
+- `func_0020D348` — Initializes a value and its complement. Both regions differ in ten of 22 word positions due to scheduling around the subtraction and quad store.

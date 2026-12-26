@@ -254,3 +254,17 @@ void func_0020D750(u8* self)
     *(Quad_20D750*)(self + 0x30) = D_00325A30;
     *(Quad_20D750*)(self + 0x20) = D_00325A40;
 }
+
+extern f32 D_00325A20[];
+extern f32 func_0011E940(f32, f32);
+extern void func_0020BC78(void*);
+void func_0020CD18(u8* self, f32* input)
+{
+    func_0020BDA8();
+    f32 scale = func_0011E940(D_00325A20[0], D_00325A20[1]);
+    *(f32*)(self + 0x18) *= scale;
+    *(f32*)(self + 0xF0) = input[0];
+    *(f32*)(self + 0xF4) = input[1];
+    *(f32*)(self + 0xF8) = input[2];
+    func_0020BC78(self);
+}
