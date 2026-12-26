@@ -894,3 +894,11 @@ void func_0027E988(u8* self, Quad_27F258 value) {
     s32 state = func_00119C90(*(u8**)(self + 0xE4), 0x7FFFFFFF, result);
     func_0027E9D8(self, state != 0);
 }
+
+extern s32 func_00119BE8(u8*, s32, Quad_27F258, Quad_27F258, s32, void*);
+s32 func_0027F310(u8* self, Quad_27F258 first, Quad_27F258 second) {
+    u8 scratch[0x60] __attribute__((aligned(16)));
+    Quad_27F258 a = func_001C9428(0, self, first);
+    Quad_27F258 b = func_001C9428(0, self, second);
+    return func_00119BE8(*(u8**)(self + 0xDC), 0x7FFFFFFF, a, b, 1, scratch) > 0;
+}
