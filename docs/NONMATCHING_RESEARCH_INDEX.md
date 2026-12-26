@@ -551,3 +551,12 @@ into `src/`.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_002592A8`](../nonmatching/func_002592A8.cpp) | Both regions differ in seven of 33 word positions. The float arithmetic and final stores use different registers and scheduling. Remains unlinked. |
+
+## Packed value setters
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0023B5C0`](../nonmatching/func_0023B5C0.cpp) | US loads the 64-bit mask using a different initial instruction. The field update otherwise follows the retail operations. Remains unlinked. |
+| [`func_0023B620`](../nonmatching/func_0023B620.cpp) | US loads the 64-bit mask using a different initial instruction. The field update otherwise follows the retail operations. Remains unlinked. |
+| [`func_00241590`](../nonmatching/func_00241590.cpp) | US loads the 64-bit mask using a different initial instruction. The field update otherwise follows the retail operations. Remains unlinked. |
+| [`func_002415F0`](../nonmatching/func_002415F0.cpp) | US loads the 64-bit mask using a different initial instruction. The field update otherwise follows the retail operations. Remains unlinked. |
