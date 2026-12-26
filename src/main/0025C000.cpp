@@ -354,3 +354,16 @@ s32 func_0025E4A0(u32 index, s32 key)
     func_0025E348(D_00349B20 + index * 8, &a, &b, key);
     return a != 0 && a == b;
 }
+
+extern u8 D_00327EF8[];
+void func_0025F540(u8* output, s32, u8* self)
+{
+    u8* table = *(u8**)(self + 0xC);
+    typedef u8* (*Call)(u8*);
+    u8* value = (*(Call*)(table + 0x1BC))(self + *(s16*)(table + 0x1B8));
+    if (!value) {
+        func_002717E0(output, D_00327EF8);
+        return;
+    }
+    func_002717E0(output, value);
+}

@@ -439,3 +439,17 @@ void func_001A6B00(u8* self, u8* next)
     }
     *(s32*)(self + 0x48) = 1;
 }
+
+extern void func_002389A0();
+extern s32 func_00238AA8(void*);
+extern s32 func_00238AD0(u8*);
+void func_001A56E0(u8* self)
+{
+    func_002389A0();
+    s32 previous;
+    do {
+        if (func_00238AA8(self)) return;
+        previous = *(s32*)(self + 0x30);
+        if (!previous && func_00238AD0(self)) func_001A5810((s32)self, -1);
+    } while (previous != *(s32*)(self + 0x30));
+}

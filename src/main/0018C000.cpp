@@ -316,3 +316,19 @@ s32 func_0018F650(Key_18F650* a, Key_18F650* b)
     }
     return result;
 }
+
+extern s32 D_00474FF0;
+extern void func_00248740(void*);
+void func_0018C1A8(u8* self)
+{
+    if (*(s32*)(self + 0x48) == -1) return;
+    func_00248740(&D_00474FF0);
+    u8* object = *(u8**)(self + 0x4C);
+    if (object) {
+        u8* table = *(u8**)(object + 0xC);
+        typedef void (*Call)(u8*, s32, s32);
+        (*(Call*)(table + 0x2FC))(object + *(s16*)(table + 0x2F8), 0x20, 0);
+        *(u8**)(self + 0x4C) = 0;
+    }
+    *(s32*)(self + 0x48) = -1;
+}
