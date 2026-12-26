@@ -478,3 +478,5 @@ into `src/`.
 
 - `func_001C81B8` — Clears a flag through a tagged pointer unless the owner blocks it. Both regional checks differ in 25 of 31 word positions; pointer selection and conditional mask scheduling still need work.
 - `func_00277128` — Dispatches a state callback for modes 1 and 2. Both regions differ in nine of 23 word positions: the compiler uses a different receiver register and combines the mode bounds. The third callback argument is the receiver in the retail call; its use by the callee is unconfirmed.
+
+- `func_00258F38` — Initializes five float fields. Keeping the two global values in locals reduces the comparison to 11 of 22 differing word positions in both regions; the constant loads and stores still move.

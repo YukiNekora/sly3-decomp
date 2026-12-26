@@ -244,3 +244,13 @@ void func_0020EE58(u8* self)
     func_0020FC58(self);
     func_0020FA10(self);
 }
+
+typedef unsigned int Quad_20D750 __attribute__((mode(TI)));
+extern Quad_20D750 D_00325A30, D_00325A40;
+void func_0020D750(u8* self)
+{
+    func_0020BC20(self);
+    *(f32*)(self + 0x18) = 0.5f;
+    *(Quad_20D750*)(self + 0x30) = D_00325A30;
+    *(Quad_20D750*)(self + 0x20) = D_00325A40;
+}

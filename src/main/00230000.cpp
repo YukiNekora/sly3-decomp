@@ -164,3 +164,20 @@ s64 func_00233CD0(u8* self, s32 row, s32 column)
         flags |= *(s64*)(item + 0x18);
     return flags;
 }
+
+extern s32 func_0023C580(u8*);
+extern void func_001C8970(void*, s32, s32*, s32);
+typedef unsigned int Quad_232360 __attribute__((mode(TI)));
+extern void func_0023ED58(void*, Quad_232360);
+extern void func_0023EBF8(void*, s32);
+extern void func_0023EC98(void*, s32);
+extern s32 D_003496B8;
+extern Quad_232360 D_00317560;
+void func_00232360(u8* self)
+{
+    (void)func_0023C580(self);
+    func_001C8970(self, 6, &D_003496B8, 0);
+    func_0023ED58(self, D_00317560);
+    func_0023EBF8(self, 1);
+    func_0023EC98(self, 1);
+}

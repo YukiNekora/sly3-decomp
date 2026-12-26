@@ -437,3 +437,17 @@ void func_001C93A8(u8* self)
         ((Callback_1C93)*(u32*)(table+0xEC))(self+*(s16*)(table+0xE8),0);
     }
 }
+
+void func_001C88D8(u8* self, s32 value)
+{
+    u8** entries;
+    u8* table = *(u8**)(self + 0xC);
+    typedef s32 (*Collect)(u8*, u8***);
+    s32 count = (*(Collect*)(table + 0x10C))(self + *(s16*)(table + 0x108), &entries);
+    for (s32 i = 0; i < count; i++) {
+        u8* item = entries[i];
+        u8* info = *(u8**)(item + 0xC);
+        typedef void (*Call)(u8*, s32);
+        (*(Call*)(info + 0x154))(item + *(s16*)(info + 0x150), value);
+    }
+}
