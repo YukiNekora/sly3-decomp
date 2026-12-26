@@ -499,3 +499,7 @@ into `src/`.
 - `func_00187E90` — Initializes state fields and increments a global
   counter. Both regions differ in 13 word positions due to store order
   and the counter address calculation.
+- `func_0017C730` — Looks up a bounded index. Both regions differ in
+  two word positions due to scheduling of the index addition and subtraction.
+- `func_002539E0` — Visits 26 records. Both regions differ in eight
+  word positions around the loop branch and its delay slot.
