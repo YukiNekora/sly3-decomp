@@ -566,3 +566,9 @@ into `src/`.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0021C198`](../nonmatching/func_0021C198.cpp) | The US checksum loop differs in scheduling and initial loads. Remains unlinked. |
+
+## Nested flag query
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0024C1E8`](../nonmatching/func_0024C1E8.cpp) | Both source forms differ in loop induction and flag extraction scheduling. Remains unlinked. |
