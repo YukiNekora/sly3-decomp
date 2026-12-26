@@ -545,3 +545,9 @@ into `src/`.
 | --- | --- |
 | [`func_0027C278`](../nonmatching/func_0027C278.cpp) | US and PAL differ in two of 31 word positions: the save of s2 and the move into s1 are exchanged. Unlinked after ten source and flag attempts. |
 | [`func_00206F58`](../nonmatching/func_00206F58.cpp) | The same record update uses a different loop induction and prologue under this file's flags. Unlinked; the US check differs in 24 of 31 positions. |
+
+## Scalar interval candidate
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_002592A8`](../nonmatching/func_002592A8.cpp) | Both regions differ in seven of 33 word positions. The float arithmetic and final stores use different registers and scheduling. Remains unlinked. |
