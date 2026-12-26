@@ -4,7 +4,8 @@
 
 
 s32 func_001EB4C8(s32);
-s32 func_001ECBB8(s32);
+typedef unsigned int Quad_1ECBB8 __attribute__((mode(TI)));
+s32 func_001ECBB8(s32, Quad_1ECBB8, Quad_1ECBB8*);
 s32 func_001EB7A0(s32);
 s32 func_001EBCD0(s32);
 void func_001EF6E0(s32,s32);
@@ -35,8 +36,8 @@ s32 func_001ED170(s32 arg0) {
     return func_001EB4C8(arg0 + 0xD0) != 0;
 }
 
-void func_001ED190(s32 arg0) {
-    func_001ECBB8(arg0 + 0xD0);
+void func_001ED190(s32 arg0, Quad_1ECBB8 value, Quad_1ECBB8* out) {
+    func_001ECBB8(arg0 + 0xD0, value, out);
 }
 
 void func_001ED1B0(s32 arg0) {
@@ -442,4 +443,17 @@ void func_001EFC88(u8* self)
         f32 result = func_0011E940(value, *(f32*)(object + 0x314));
         *(f32*)(self + 0x34) = base + result;
     }
+}
+
+extern void* func_001EB5B0(s32, s32, Quad_1ECBB8);
+extern Quad_1ECBB8 func_001EC188(void*, Quad_1ECBB8);
+
+s32 func_001ECBB8(s32 self, Quad_1ECBB8 value, Quad_1ECBB8* out)
+{
+    void* item = func_001EB5B0(self, *(s32*)(self + 0x14), value);
+    if (item == 0) {
+        return 0;
+    }
+    *out = func_001EC188(item, value);
+    return 1;
 }
