@@ -532,3 +532,9 @@ into `src/`.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00279C28`](../nonmatching/func_00279C28.cpp) | Both regions differ in the two return-value moves surrounding the final branch. The current C++ schedules them in reverse order. Remains unlinked. |
+
+## Matrix state update candidate
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0028FF70`](../nonmatching/func_0028FF70.cpp) | US and PAL each differ in 10 of 25 words. Matrix copy and zero stores use different registers and scheduling. Unlinked; five source forms tried. |
