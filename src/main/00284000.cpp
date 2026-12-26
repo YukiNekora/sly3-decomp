@@ -151,7 +151,8 @@ extern s32 D_004D2D60;
 extern s32 D_004D2E38;
 extern s32 D_004D2F10;
 extern s32* func_0011E100(s32*, s32, s32, s32);
-struct Manager_284658 { u8 pad[0x7CD4]; s32 state; };
+struct Entry_284658 { u8 pad[0x9C]; f32 x9C, xA0; };
+struct Manager_284658 { u8 pad[0x14]; Entry_284658* entry; u8 rest[0x7CBC]; s32 state; };
 extern Manager_284658 D_004BC230;
 extern u8* func_00283740(u8*);
 extern void func_002BFDB0(s32*, s32);
@@ -252,4 +253,28 @@ void func_00284658(u8* self)
         state = *(s32*)(object + 0x50);
     if (state == 0 && D_004BC230.state == 1)
         func_00284DC8(&D_004BC230, 3);
+}
+
+extern void* func_00150630(void*, s32);
+extern void* func_00271730(void*, u16*);
+void func_00285220(void* self)
+{
+    s32 key = -1;
+    if (D_004BC230.state == 6) {
+        Entry_284658* entry = D_004BC230.entry;
+        if (entry->xA0 != 0.0f)
+#ifdef SLY3_PAL
+            key = 0x1E8;
+#else
+            key = 0x1ED;
+#endif
+        else if (entry->x9C != 0.0f)
+#ifdef SLY3_PAL
+            key = 0x1EC;
+#else
+            key = 0x1F1;
+#endif
+    }
+    if (key != -1)
+        func_00271730(self, (u16*)func_00150630(&D_00475480, key));
 }
