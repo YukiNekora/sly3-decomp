@@ -538,3 +538,29 @@ void func_001FC338(void* unused, s32 value, s32 count, u8** entries)
         (*(Call*)(table + 0xEC))(object + *(s16*)(table + 0xE8), value);
     }
 }
+
+struct Dispatch_1FC8F8 {
+    u8 pad[0x20];
+    s16 adjustment;
+    u16 pad1;
+    void (*notify)(void*, s32, void*);
+};
+
+struct State_1FC8F8 {
+    u8 pad[0xC];
+    Dispatch_1FC8F8* dispatch;
+    u8 pad1[0x18];
+    u64 flags;
+};
+
+extern void func_001C9198(void*, s32);
+
+void func_001FC8F8(State_1FC8F8* self, u8* other)
+{
+    self->flags |= 0x0800000000000000ULL;
+    if (other && (self->flags & 0x0040000000000000ULL) == 0) {
+        func_001C9198(self, other[0x2C]);
+    }
+    Dispatch_1FC8F8* dispatch = self->dispatch;
+    dispatch->notify((u8*)self + dispatch->adjustment, 2, self);
+}
