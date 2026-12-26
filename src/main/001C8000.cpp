@@ -497,3 +497,24 @@ s32 func_001C8658(State_1C8658* self)
     }
     return result != 0 ? func_0011B0C0(&D_00479310, result) : 0;
 }
+
+extern void func_001F3C48(void*);
+extern void func_00239FE0(void*, s32);
+extern f32 D_003237C4;
+
+void func_001C9D10(u8* self)
+{
+    func_001F3C48(self);
+    func_001CAC30(self, -1);
+    func_001CAC30(self, 0);
+    f32 initial = D_003237C4;
+    void* state = *(void**)(self + 0x25C);
+#ifdef SLY3_PAL
+    *(s32*)(self + 0x20C) = 0;
+    *(s32*)(self + 0x210) = 0;
+#endif
+    *(s32*)(self + 0x1D0) = 1;
+    *(f32*)(self + 0x1D4) = initial;
+    if (state != 0)
+        func_00239FE0(state, 0x753);
+}
