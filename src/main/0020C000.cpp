@@ -221,3 +221,26 @@ void func_0020FE60(u8* self, s32 mode, u8* data)
         break;
     }
 }
+
+s32 func_0023C660();
+s32 func_001A7A80(void*, s32, f32);
+void* func_002459F8(s32);
+void func_00244F08(void*, s32);
+void* func_001F4A80(u8*);
+void func_00168670(void*, s32);
+void func_0020FC58(u8*);
+void func_0020FA10(u8*);
+void func_0020EE58(u8* self)
+{
+    func_0023C660();
+    s32 state = *(s32*)(self + 0x1CC);
+    if (state < 2) {
+        if (state >= 0) return;
+    }
+    if (func_001A7A80(*(void**)(self + 0x134), 0x200, 0.15f) != 0) {
+        func_00244F08(func_002459F8(0x2A), 0);
+        func_00168670(func_001F4A80(self), 0);
+    }
+    func_0020FC58(self);
+    func_0020FA10(self);
+}
