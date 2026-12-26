@@ -468,3 +468,32 @@ void func_001CAAC0(u8* self, s32 value)
         func_001CAC30(self, 0);
     }
 }
+
+struct Dispatch_1C8658 {
+    u8 pad0[0xD0];
+    s16 adjustment;
+    u16 pad1;
+    s32 (*query)(void*);
+};
+
+struct State_1C8658 {
+    u8 pad0[0xC];
+    Dispatch_1C8658* dispatch;
+    u8 pad1[0x18];
+    u64 flags;
+};
+
+extern s32 D_00479310;
+extern s32 func_0011B0C0(s32*, s32);
+
+s32 func_001C8658(State_1C8658* self)
+{
+    s32 result;
+    if (self->flags & 0x1000000000000000ULL) {
+        Dispatch_1C8658* dispatch = self->dispatch;
+        result = dispatch->query((u8*)self + dispatch->adjustment);
+    } else {
+        result = 0;
+    }
+    return result != 0 ? func_0011B0C0(&D_00479310, result) : 0;
+}
