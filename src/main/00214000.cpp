@@ -182,3 +182,18 @@ void func_002158F0(u8* self, u8* next)
         *(u8**)(next + 0x13C) = self;
     func_00215958(self);
 }
+
+extern void func_0023EDD8();
+extern s32 func_0013B500(void*, s32);
+extern void func_00214DA8(void*, s32, void*, s32, void*);
+void func_00214F88(u8* self, u8* other, void* context)
+{
+    func_0023EDD8();
+    if (*(s32*)(self + 0x564) && (u32)self < (u32)other &&
+        func_0013B500(other, 0x58)) {
+        s32 count = *(s32*)(other + 0x564);
+        if (count)
+            func_00214DA8(*(void**)(self + 0x560), *(s32*)(self + 0x564),
+                          *(void**)(other + 0x560), count, context);
+    }
+}

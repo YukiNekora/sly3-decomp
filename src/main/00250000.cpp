@@ -340,3 +340,15 @@ void func_00251AD0(u8* self)
                           *(Quad_251AD0*)(object + 0x60));
     }
 }
+
+extern s32 D_003498F8[];
+extern s32 func_0013B500(void*, s32);
+s32 func_00251368(void* self)
+{
+    u32 index = 0;
+    do {
+        if (func_0013B500(self, D_003498F8[index]))
+            return 1;
+    } while (++index == 0);
+    return 0;
+}

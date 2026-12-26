@@ -493,3 +493,9 @@ into `src/`.
   index. Both regions differ in 13 of 23 word positions: the compiler
   folds the object field addresses into stores instead of computing the
   intermediate address used by retail.
+- `func_002529F8` — Releases an object and clears its pointer. Both
+  regions differ in three word positions: the object pointer is loaded
+  into a different register and moved into the argument register.
+- `func_00187E90` — Initializes state fields and increments a global
+  counter. Both regions differ in 13 word positions due to store order
+  and the counter address calculation.
