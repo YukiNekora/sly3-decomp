@@ -470,3 +470,16 @@ void* func_0024AD00(void* self, u8* p, s32 index, s32 arg)
         func_0012C650((s32)self, *(s32*)(p + 4), index, arg);
     return self;
 }
+
+extern s32 func_002489A0(List_2489A0*);
+extern void func_00246190(s32, s32, f32);
+extern void func_00246230(s32, s32, void*);
+void func_00249128(f32 value, s32 unused0, s32 unused1, void* context)
+{
+    s32 result = func_002489A0((List_2489A0*)&D_00474FF0);
+    s32 entry = *(s32*)((u8*)&D_00474FF0 + 0x238);
+    if (entry) {
+        func_00246190(entry, result, value);
+        func_00246230(entry, result, context);
+    }
+}

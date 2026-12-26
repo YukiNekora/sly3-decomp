@@ -458,3 +458,19 @@ s32 func_0014D188(u8* self,u8* other)
         value = func_0013CD00(value, 1);
     return value;
 }
+
+typedef u32 Quad_14D388 __attribute__((mode(TI)));
+extern Quad_14D388 D_00317570;
+extern void func_0023AE08();
+void func_0014D388(u8* self)
+{
+    func_0023AE08();
+    s32 link = *(s32*)(self + 0x3C);
+    *(s32*)(self + 0x144) = -1;
+    *(Quad_14D388*)(self + 0x150) = D_00317570;
+    *(s32*)(self + 0x164) = -1;
+    if ((link ^ 1) & 1)
+        *(s32*)link |= 2;
+    else
+        *(s32*)(self + 0x3C) = link | 2;
+}
