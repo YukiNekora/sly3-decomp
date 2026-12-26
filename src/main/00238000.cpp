@@ -683,3 +683,19 @@ void func_00238060(u8* self)
     }
     *(u8**)(self + 0x54) = *(u8**)(self + 0x50);
 }
+
+void func_001C7DC8(u8*);
+s32 func_0017E1B8(s32*, s32, s32, s32);
+void func_00239708(u8* self)
+{
+    func_001C7DC8(self);
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Call)(void*);
+    (*(Call*)(table + 0x4C))(self + *(s16*)(table + 0x48));
+    s32* item = *(s32**)(self + 0x64);
+    if (item != 0) {
+        s32 result = func_0017E1B8(&D_00475480, 4, item[0], (s32)self);
+        func_002399C8((s32)self, result, (*(s32**)(self + 0x64))[1],
+                       (*(s32**)(self + 0x64))[2]);
+    }
+}
