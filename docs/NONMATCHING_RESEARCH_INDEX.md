@@ -8,6 +8,10 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
+| [`func_001FCAC8`](../nonmatching/func_001FCAC8.cpp) | Both regions differ in mask construction: the compiler uses a sign extended load and one fewer instruction. The dispatch sequence otherwise agrees. Remains unlinked. |
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
 | [`func_00226B78`](../nonmatching/func_00226B78.cpp) | Linked list query differs in 8 of 13 words in both regions. The loop lacks a load delay nop, shifting branch targets. Three loop forms did not resolve scheduling. Remains unlinked. |
 
 | Candidate | Recorded difference or next step |
