@@ -715,3 +715,14 @@ void func_001A2008(u8* self, s32 mode)
         break;
     }
 }
+
+extern void func_00292034(void*, s32, s32);
+
+void func_001A03F8(u8* self, s32 clearExtra)
+{
+    for (u32 i = 0; i < 2; ++i) {
+        func_00292034(self + 0x13C + i * 0x14, 0, 0x14);
+        if (clearExtra)
+            func_00292034(self + 0x164 + i * 0x14, 0, 0x14);
+    }
+}
