@@ -421,3 +421,15 @@ void func_0021E0C8(u8* self)
         func_0021E3B8(self);
     }
 }
+
+extern void func_0021C208(s32, s32, void*);
+extern s32 D_00348BB0[];
+
+s32 func_0021C2E0(s32 first, s32 second, s32 base)
+{
+    s32 view[4];
+    func_0021C208(first, second, view);
+    u8* record = (u8*)view[0];
+    s32 stride = view[1];
+    return base + (*(u16*)(record + 4) + stride * D_00348BB0[*(s8*)(record + 2)]);
+}
