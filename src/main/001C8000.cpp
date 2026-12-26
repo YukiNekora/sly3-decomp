@@ -518,3 +518,20 @@ void func_001C9D10(u8* self)
     if (state != 0)
         func_00239FE0(state, 0x753);
 }
+
+extern void func_001F3B50(u8*);
+extern void func_001CB008(u8*);
+extern f32 D_003237C0;
+
+void func_001C9BF0(u8* self)
+{
+    func_001F3B50(self);
+    f32 initial = D_003237C0;
+    *(s32*)(self + 0x1B4) = -1;
+    *(s32*)(self + 0x1C4) = -1;
+    *(s32*)(self + 0x1E0) = -1;
+    *(s32*)(self + 0x1D0) = 1;
+    *(f32*)(self + 0x1D4) = initial;
+    func_001CB008(self);
+    func_001CAF70(self, 0x55, 0x14, 0x4B);
+}
