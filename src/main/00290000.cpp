@@ -208,3 +208,18 @@ void func_00290438(u8* self, void* arg)
     func_00290078(self);
     func_001C9198(self, func_001190A8(arg));
 }
+
+extern s32 D_0034A260;
+extern s32 D_0034A264;
+extern void func_00293BC8(void*, void*);
+
+void func_00290C00(s32* buffer, s32 count)
+{
+    D_0034A264 = count;
+    D_0034A260 = (s32)buffer;
+    buffer[count + 1] = 0;
+    buffer[0] = 0;
+    func_00293BC8(buffer, (u8*)buffer + 3);
+    buffer += count + 1;
+    func_00293BC8(buffer, (u8*)buffer + 3);
+}
