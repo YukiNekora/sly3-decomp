@@ -490,3 +490,21 @@ void func_0017D1D8(u8* self)
         (*(Call*)(table + 0x4C))(self + *(s16*)(table + 0x48));
     }
 }
+
+void func_0017CBB0(void* self)
+{
+    u8* current = ((Registry_17CFC0*)&D_00475480)->current;
+    if (!current) return;
+    u8* entry = (u8*)func_0017C6C8((State_17C6C8*)current);
+    if (entry && *(s32*)(entry + 0x40) != -1)
+        func_00271730(self, func_00150630(&D_00475480, *(s32*)(entry + 0x40)));
+}
+
+void func_0017CC20(void* self)
+{
+    u8* current = ((Registry_17CFC0*)&D_00475480)->current;
+    if (!current) return;
+    u8* entry = (u8*)func_0017C6C8((State_17C6C8*)current);
+    if (entry)
+        func_00271730(self, func_00150630(&D_00475480, *(s32*)(entry + 0x44)));
+}
