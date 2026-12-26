@@ -887,3 +887,10 @@ void func_0027CBE0(u8* self)
     *(s32*)(self + 0x1E4) = 1;
     *(u8**)(self + 0x1E0) = self;
 }
+
+extern s32 func_00119C90(u8*, s32, Quad_27F258);
+void func_0027E988(u8* self, Quad_27F258 value) {
+    Quad_27F258 result = func_001C9428(0, self, value);
+    s32 state = func_00119C90(*(u8**)(self + 0xE4), 0x7FFFFFFF, result);
+    func_0027E9D8(self, state != 0);
+}
