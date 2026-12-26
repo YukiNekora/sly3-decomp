@@ -535,3 +535,24 @@ void func_001C9BF0(u8* self)
     func_001CB008(self);
     func_001CAF70(self, 0x55, 0x14, 0x4B);
 }
+
+extern void func_001F3BF8(u8*);
+extern s32 func_001C8970(void*, s32, s32*, s32);
+extern s32 D_00345860;
+extern void* func_00130078(void*, void*, void*, void*, void*, v2l_001C85A8);
+extern void func_0023AAE8(u8*, s32, s32, s32, u8**);
+
+void func_001C9C58(u8* self)
+{
+    func_001F3BF8(self);
+    func_001C8970(self, 9, &D_00345860, 0);
+    u8* matrix = *(u8**)(*(u8**)(self + 0x190) + 0x4C);
+    *(v2l_001C85A8*)(self + 0x220) = *(v2l_001C85A8*)matrix;
+    *(v2l_001C85A8*)(self + 0x230) = *(v2l_001C85A8*)(matrix + 0x10);
+    *(v2l_001C85A8*)(self + 0x240) = *(v2l_001C85A8*)(matrix + 0x20);
+    u8* owner = *(u8**)(self + 0x194);
+    void* result = func_00130078(owner, *(void**)(owner + 0x4C), 0, (void*)8, (void*)2, D_00317560);
+    *(void**)(self + 0x250) = result;
+    func_0023AAE8(*(u8**)(self + 0x198), (s32)self, -1, 0, (u8**)(self + 0x1C0));
+    func_0023AAE8(*(u8**)(self + 0x258), *(s32*)(self + 0x254), 0x753, 0, (u8**)(self + 0x25C));
+}
