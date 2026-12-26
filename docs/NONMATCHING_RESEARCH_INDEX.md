@@ -522,3 +522,9 @@ into `src/`.
   21 of 32 word positions in the standalone check. In the source window
   the US check differed in 13 of 31 positions, mostly register allocation for
   the digit count and accumulator. The attempt remains unlinked.
+
+## Registry lookup candidate
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00279C28`](../nonmatching/func_00279C28.cpp) | Both regions differ in the two return-value moves surrounding the final branch. The current C++ schedules them in reverse order. Remains unlinked. |
