@@ -242,3 +242,27 @@ s32 func_001CFB90(u8* self)
     if (result) func_001D0D30(&D_003751D0, 3);
     return result;
 }
+
+struct PackedValue_1CFD18 { u64 value; } __attribute__((packed));
+extern PackedValue_1CFD18 D_00323AD8, D_00323AE0;
+extern s32 D_004793C8;
+extern void func_0018AD58();
+extern void func_0021C718(void*, s32);
+extern void func_001CEEC0(void*, u64);
+void func_001CFD18(u8* self)
+{
+    if (!func_001CFDF8((s32)self)) {
+        func_0018AD58();
+        func_0021C718(&D_004793C8, *(s32*)(self + 0x13950));
+        func_001CEEC0(self + 0x13960, D_00323AD8.value);
+    }
+}
+
+void func_001CFD80(u8* self)
+{
+    if (!func_001CFDF8((s32)self)) {
+        func_0018AD58();
+        func_0021C718(&D_004793C8, *(s32*)(self + 0x13950));
+        func_001CEEC0(self + 0x13960, D_00323AE0.value);
+    }
+}
