@@ -331,3 +331,25 @@ void func_00278DD8(u8* self)
             func_00278E58((s32)self, 0);
     } while (old != *(s32*)(self + 0x40));
 }
+
+struct Dispatch_2793F0 {
+    u8 pad[0x120];
+    s16 offset;
+    u16 pad122;
+    u8* (*invoke)(u8*);
+};
+
+extern void func_00279450(u8*, s32);
+struct Entry_2793F0 { u8* item; u32 other; };
+struct State_2793F0 { u8 pad[0x58]; Entry_2793F0 entries[1]; };
+
+void func_002793F0(u8* self)
+{
+    func_00279450(self, 0);
+    s32 index = *(s32*)(self + 0x278) - 1;
+    u8* item = ((State_2793F0*)self)->entries[index].item;
+    Dispatch_2793F0* table = *(Dispatch_2793F0**)(item + 0xC);
+    u8* value = table->invoke(item + table->offset);
+    func_00279960(*(s32*)(self + 0x270), *(Quad_00279960*)(value + 0x30));
+    *(s32*)(self + 0x274) = 0;
+}
