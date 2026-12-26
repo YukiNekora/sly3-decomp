@@ -458,3 +458,23 @@ void func_001956B8()
     D_0036DC90 = 1 - count;
     func_00195688();
 }
+
+s32 func_00196B18(s32);
+struct Record_196B88 { s32 size; s32 rounded; Record_196B88* next; };
+void func_00196B88(u8* self)
+{
+    if ((*(s32*)(self + 4) & 0x7F) != 0) {
+        s32 index = *(s32*)(self + 0x2C);
+        *(s32*)(self + 0x2C) = index + 1;
+        Record_196B88* record = (Record_196B88*)(self + 0x30 + index * 0xC);
+        record->size = *(s32*)(self + 4);
+        s32 size = (*(s32*)(self + 4) + 0x7F) & ~0x7F;
+        *(s32*)(self + 4) = size;
+        record->rounded = size;
+        s32 bucket = func_00196B18(size - record->size);
+        Record_196B88** heads = (Record_196B88**)(self + 0xC);
+        Record_196B88** head = heads + bucket;
+        record->next = *head;
+        *head = record;
+    }
+}
