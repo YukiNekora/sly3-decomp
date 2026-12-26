@@ -303,3 +303,16 @@ u8* func_001507E0(u8* self, u8* other)
     ((Call)*(u32*)(t + 0x164))(result + *(s16*)(t + 0x160), self);
     return result;
 }
+
+extern s32 func_00119178(void*);
+extern void func_00150AE8(void*, void*, s32, void*);
+struct Record_1519C8 { s32 first, flags; u8 rest[0x20]; };
+extern Record_1519C8 D_0032CA80[];
+void func_001519C8(void* self, void* stream)
+{
+    s32 index;
+    while ((index = func_00119178(stream)) >= 0) {
+        Record_1519C8* record = &D_0032CA80[index];
+        func_00150AE8(self, record, record->flags & 0x2580, stream);
+    }
+}
