@@ -490,3 +490,19 @@ void func_001F7D50(u8* self)
         }
     }
 }
+
+extern void func_0023C580(u8*);
+extern s32 func_0017E5D8(s32, s32, s32, s32);
+extern s32 func_0028F068(s32, s32, s32);
+void func_001F6728(u8* self)
+{
+    func_0023C580(self);
+    u8* object = (u8*)func_0017E5D8((s32)&D_00475480, 1, 0x11, (s32)self);
+    *(u8**)(self + 0x144) = object;
+    if (object) {
+        u8* table = *(u8**)(object + 0xC);
+        typedef void (*Call)(u8*);
+        (*(Call*)(table + 0x4C))(object + *(s16*)(table + 0x48));
+    }
+    func_0028F068((s32)self, *(s32*)(self + 0x48), 2);
+}
