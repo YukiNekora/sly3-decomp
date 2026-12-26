@@ -502,3 +502,13 @@ void func_00241B18(void* unused, s32 value, Pair_241B18* source)
     if (source)
         *(Pair_241B18*)(object + 0x14) = *source;
 }
+
+typedef unsigned int Quad_242668 __attribute__((mode(TI)));
+extern Quad_242668 func_0028E910(s32, s32, Quad_242668);
+extern void func_002425D0(void*, s32, s32, Quad_242668);
+
+void func_00242668(u8* self, s32 first, s32 second, Quad_242668 value)
+{
+    Quad_242668 result = func_0028E910(0, *(s32*)(*(u8**)(self + 0x24) + 0xA0), value);
+    func_002425D0(self, first, second, result);
+}

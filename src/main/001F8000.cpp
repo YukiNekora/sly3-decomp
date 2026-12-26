@@ -354,3 +354,26 @@ s32 func_001FA5D0(s32 value)
     s32 index = func_001FA5C0(value);
     return *(s32*)(*(u8**)(entry + 0x18) + index * 4);
 }
+
+struct Dispatch_1FAF38 {
+    u8 pad[0xD8];
+    s16 adjustment;
+    u16 pad1;
+    void (*visit)(void*, s32, s32);
+};
+
+extern void func_001FAD68(void*, s32);
+extern void func_002BE8D0(void*, s32);
+
+void func_001FAF38(u8* self, s32 value)
+{
+    u32 scratch[4];
+    func_001FAD68(self, value);
+    u8* node = *(u8**)(self + 0x54);
+    while (node != 0) {
+        Dispatch_1FAF38* dispatch = *(Dispatch_1FAF38**)(node + 0xC);
+        dispatch->visit(node + dispatch->adjustment, value, 0);
+        node = *(u8**)(node + 0x24);
+    }
+    func_002BE8D0(scratch, 2);
+}
