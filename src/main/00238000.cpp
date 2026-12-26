@@ -715,3 +715,32 @@ void func_00238908(u8* self)
         } while (index >= 0);
     }
 }
+
+struct Dispatch_23AAE8 {
+    u8 pad[8];
+    s16 offset;
+    u16 padA;
+    void (*invoke)(u8*);
+    s16 offset2;
+    u16 pad12;
+    void (*invoke2)(u8*);
+};
+
+extern void func_00239C20(void*);
+
+void func_0023AAE8(u8* self, s32 first, s32 second, s32 third, u8** current)
+{
+    if (*current != 0) {
+        func_00239C20(*current);
+        u8* old = *current;
+        Dispatch_23AAE8* table = *(Dispatch_23AAE8**)(old + 0xC);
+        table->invoke2(old + table->offset2);
+        *current = 0;
+    }
+    if (self != 0) {
+        u8* next = (u8*)func_002399C8((s32)self, first, second, third);
+        *current = next;
+        Dispatch_23AAE8* table = *(Dispatch_23AAE8**)(next + 0xC);
+        table->invoke(next + table->offset);
+    }
+}
