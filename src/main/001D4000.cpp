@@ -517,3 +517,16 @@ void func_001D6900(u8* self, s32 index, s32 value, s32 extra)
             *(s32*)(entry + 8) = extra;
     }
 }
+
+void func_001D69D8(u8* self)
+{
+    for (s32 i = 0; i < 6; ++i) {
+        u8* entry = self + 0x15C + i * 0xC;
+        s32 value = *(s32*)entry;
+        if (value != -1) {
+            void* result = func_001D6980(self, value);
+            *(void**)(entry + 4) = result;
+            *(s32*)entry = -1;
+        }
+    }
+}
