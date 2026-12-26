@@ -824,3 +824,16 @@ void func_00139848(u8* self)
     func_00147E08(*(s32*)(self + 0x10), 0xC, 2, self + 0x8C, 0, 0, 0, self + 0x88);
     func_00147E08(*(s32*)(self + 0x10), 0xC, 2, self + 0xAC, 0, 0, 0, self + 0xA8);
 }
+
+extern s32 func_0021F410(s32);
+s32 func_00139928(u8* self)
+{
+    s32 count = *(s32*)(self + 0xF4);
+    if (!count) return 1;
+    for (s32 i = 0; i < count; ++i) {
+        s32* entries = *(s32**)(self + 0xF8);
+        if (func_0021F410(entries[i])) return 1;
+        count = *(s32*)(self + 0xF4);
+    }
+    return 0;
+}
