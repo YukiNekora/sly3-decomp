@@ -564,3 +564,23 @@ void func_001FC8F8(State_1FC8F8* self, u8* other)
     Dispatch_1FC8F8* dispatch = self->dispatch;
     dispatch->notify((u8*)self + dispatch->adjustment, 2, self);
 }
+
+extern void func_001FCAC8(State_1FC8F8*);
+extern void func_00240DB0(State_1FC8F8*);
+extern void func_00241460(State_1FC8F8*, f32);
+extern void func_0023C750(void*, s32);
+extern void func_00242228(State_1FC8F8*);
+
+void func_001FCB20(State_1FC8F8* self)
+{
+    func_001FCAC8(self);
+    func_00240DB0(self);
+    *(f32*)((u8*)self + 0x104) = 1.0f;
+    func_00241460(self, 0.0f);
+    u8* parent = *(u8**)((u8*)self + 0xD8);
+    s32 value = parent != 0 ? *(s32*)(parent + 0xDC) : 0;
+    if (value != 0) {
+        func_0023C750(self, 0);
+    }
+    func_00242228(self);
+}
