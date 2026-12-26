@@ -564,3 +564,17 @@ void func_0015CE68(void* ptr)
         func_0015B6B0(&D_00475480, self);
     }
 }
+
+void func_00252440(void*, s32, void*);
+void func_001703C8(u8*, s32, s32);
+void func_0015F5D8(u8* self, s32 mode, s32* data)
+{
+    func_00252440(self, mode, data);
+    if (func_002533C0(self, 0x36) == 0) {
+        if (mode == 0xC) {
+            u8* owner = (u8*)data[0];
+            if (owner == self)
+                func_001703C8(*(u8**)(owner + 0x10D0), data[1], 1);
+        }
+    }
+}
