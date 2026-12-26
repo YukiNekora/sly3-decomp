@@ -388,3 +388,14 @@ void func_001C10A0(List_1C10A0* self, s32 first, s32 second)
     }
     self->count = out - self->entries;
 }
+
+typedef long long Vec_1C04E8 __attribute__((vector_size(16)));
+extern void func_00292034(void*, s32, s32);
+
+void func_001C04E8(u8* self, Vec_1C04E8 value)
+{
+    Vec_1C04E8 buffer[2];
+    func_00292034(buffer, 0, 0x20);
+    buffer[1] = value;
+    func_001C0538((s32)self, (s32)buffer);
+}
