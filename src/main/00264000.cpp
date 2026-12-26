@@ -215,3 +215,11 @@ void func_00264D00(TrimState* self, s32 limit)
     self->total = (f32)self->count * self->scale;
     *self->cursor = 0;
 }
+
+extern void func_00269F88(void*, s32);
+void func_00267818(u8* self, s32 index)
+{
+    s16 slot = *(s16*)(*(u8**)(self + 8) + index * 0x18 + 8);
+    if (slot >= 0)
+        func_00269F88(*(u8**)(self + 4) + slot * 0x14, index);
+}

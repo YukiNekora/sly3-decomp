@@ -197,3 +197,13 @@ void func_00214F88(u8* self, u8* other, void* context)
                           *(void**)(other + 0x560), count, context);
     }
 }
+
+extern f32 D_0036BB98;
+extern void func_00215388(u8*, s32);
+void func_002155F0(u8* self)
+{
+    if (*(s32*)(self + 0x4F4) != -1) {
+        if (*(f32*)(self + 0x4FC) < D_0036BB98 - *(f32*)(self + 0x4F8))
+            func_00215388(self, -1);
+    }
+}
