@@ -512,3 +512,18 @@ void func_00242668(u8* self, s32 first, s32 second, Quad_242668 value)
     Quad_242668 result = func_0028E910(0, *(s32*)(*(u8**)(self + 0x24) + 0xA0), value);
     func_002425D0(self, first, second, result);
 }
+
+extern void func_0028EA00(void*, s32, s32);
+extern Quad_242668 func_0011D3C0(void*);
+
+void func_002426C8(u8* self, s32 first, s32 second)
+{
+    Quad_242668 matrix[3];
+    Quad_242668 temporary[3];
+    func_0028EA00(temporary, 0, *(s32*)(*(u8**)(self + 0x24) + 0xA0));
+    matrix[0] = temporary[0];
+    matrix[1] = temporary[1];
+    matrix[2] = temporary[2];
+    Quad_242668 result = func_0011D3C0(matrix);
+    func_002425D0(self, first, second, result);
+}
