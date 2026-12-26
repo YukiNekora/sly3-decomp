@@ -547,3 +547,17 @@ void func_001F5C58(u8* self) {
     if (*(s32*)(*(u8**)(self + 0x10) + 0x11CC) == 3)
         *(s32*)(*(u8**)(self + 0x10) + 0x1B8) = 1;
 }
+
+extern void func_00259D50(void*);
+void func_001F5CF0(u8* self) {
+    u8* source = *(u8**)(self + 0x38);
+    if (source) {
+        u8* object = *(u8**)(self + 0x10);
+        if (*(s32*)(object + 0x130) != -1)
+            func_001F4B00((s32)&D_00475480, *(s32*)(object + 0x130), (s32)source);
+        func_00259D50(*(u8**)(self + 0x10) + 0x4B0);
+        if (*(s32*)(*(u8**)(self + 0x10) + 0x11CC) == 2)
+            func_001F6148(self, -1, 0);
+        *(u8**)(self + 0x38) = 0;
+    }
+}
