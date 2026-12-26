@@ -36,7 +36,8 @@ void func_00170C98(s32, s32);
 s32 func_00170F60(s32, s32);
 s32 func_001FC968();
 s32 func_00171538(s32, s32);
-s32 func_00173778(s32, s32, s32, s32*);
+typedef unsigned int Quad_173E48 __attribute__((mode(TI)));
+void func_00173778(s32, Quad_173E48, s32, s32*);
 s32 func_001F3C80();
 void func_001718D8(s32, s32);
 f32 func_00171C98();
@@ -197,7 +198,7 @@ void func_001716F8(s32 self, s32 value)
     func_00171538(self, 2);
 }
 
-s32 func_001738C0(s32 a0, s32 a1, s32 a2)
+s32 func_001738C0(s32 a0, Quad_173E48 a1, s32 a2)
 {
     s32 result;
     func_00173778(a0, a1, a2, &result);
@@ -982,5 +983,32 @@ void func_001735B8(s32 arg0, s32 arg1) {
         if (temp_v0_6 == 1) {
             func_0011E100(&D_004D2F10, 0x18, 0x100, 0x10);
         }
+    }
+}
+
+struct Dispatch_173E48 {
+    u8 pad[8];
+    s16 offset;
+    u16 padA;
+    void (*invoke)(u8*);
+    s16 offset2;
+    u16 pad12;
+    void (*invoke2)(u8*);
+};
+
+void func_00173E48(u8* self, Quad_173E48 value, u8* object, u8** current)
+{
+    if (*current != 0) {
+        func_001739A8((State_173950*)*current);
+        u8* old = *current;
+        Dispatch_173E48* table = *(Dispatch_173E48**)(old + 0xC);
+        table->invoke2(old + table->offset2);
+        *current = 0;
+    }
+    if (self != 0) {
+        func_00173778((s32)self, value, (s32)object, (s32*)current);
+        u8* next = *current;
+        Dispatch_173E48* table = *(Dispatch_173E48**)(next + 0xC);
+        table->invoke(next + table->offset);
     }
 }
