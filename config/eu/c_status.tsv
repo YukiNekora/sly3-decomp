@@ -2819,6 +2819,7 @@ func_001EB750	func_001EBBC8	match
 func_001EBD40	func_001EC1B8	match
 func_001EC688	func_001ECB00	match
 func_001EC6D8	func_001ECB50	match
+func_001ECBB8	func_001ED030	match
 func_001ECC10	func_001ED088	match
 func_001ED170	func_001ED5E8	match
 func_001ED190	func_001ED608	match
