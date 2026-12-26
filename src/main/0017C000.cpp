@@ -508,3 +508,22 @@ void func_0017CC20(void* self)
     if (entry)
         func_00271730(self, func_00150630(&D_00475480, *(s32*)(entry + 0x44)));
 }
+
+extern void func_00271780(void*, void*);
+void func_0017CB18(void* self)
+{
+    u8* current = ((Registry_17CFC0*)&D_00475480)->current;
+    if (!current) return;
+    u8* entry = (u8*)func_0017C6C8((State_17C6C8*)current);
+    if (!entry) return;
+    s32 state = *(s32*)(entry + 0x50);
+#ifdef SLY3_PAL
+    const s32 activeKey = 0x7D, idleKey = 0x80;
+#else
+    const s32 activeKey = 0x7F, idleKey = 0x82;
+#endif
+    if (state == 1)
+        func_00271780(self, (void*)func_00150630(&D_00475480, activeKey));
+    else if (state == 0)
+        func_00271780(self, (void*)func_00150630(&D_00475480, idleKey));
+}
