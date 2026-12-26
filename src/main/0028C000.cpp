@@ -117,3 +117,17 @@ void func_0028E8A8(u8* self)
         node=*(u8**)(node+0x24);
     }
 }
+
+typedef unsigned int Quad_28FF10 __attribute__((mode(TI)));
+extern Quad_28FF10 func_0028E910(s32, s32, Quad_28FF10);
+extern void* func_002BA818(void*, Quad_28FF10);
+extern void func_00290078(void*);
+
+void func_0028FF10(u8* self, Quad_28FF10 value)
+{
+    u8* matrix = self + 0x50;
+    Quad_28FF10 result = func_0028E910(0, *(s32*)(self + 0x40), value);
+    func_002BA818(matrix + 0x30, result);
+    *(f32*)(matrix + 0x3C) = 1.0f;
+    func_00290078(self);
+}
