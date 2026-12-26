@@ -445,3 +445,16 @@ void func_00257F50(u8* self)
     for (s32 i = 0; i < 6; ++i)
         (*(s32**)(self + 0x17C4))[i] = -1;
 }
+
+extern void func_001C7DC8(u8*);
+extern s32 func_0017E208(void*, s32, s32, s32, s32, void*);
+void func_002572B8(u8* self) {
+    func_001C7DC8(self);
+    s32 count = func_0017E208(&D_00475480, 0x605, 0x3A, 0, 0, 0);
+    s32 request[2];
+    request[0] = count * 4;
+    request[1] = 16;
+    *(s32*)(self + 0x40) = count;
+    *(void**)(self + 0x44) = func_001D2470(request);
+    func_0017E208(&D_00475480, 0x405, 0x3A, 0, *(s32*)(self + 0x40), *(void**)(self + 0x44));
+}
