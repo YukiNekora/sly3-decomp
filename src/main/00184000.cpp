@@ -489,3 +489,11 @@ void func_00186000(u8* self, s32 a, s32 key, s32 b, s32 c, s32 d)
         }
     }
 }
+
+extern void func_00185C30(u8*, s32, s32, s32);
+
+void func_00185DB0(u8* self, s32 second, s32 count, s32 start, s32 fourth)
+{
+    for (s32 i = 0; i < count; ++i)
+        func_00185C30(self, start + i * 0x1C, second, fourth);
+}
