@@ -744,3 +744,17 @@ void func_0023AAE8(u8* self, s32 first, s32 second, s32 third, u8** current)
         table->invoke(next + table->offset);
     }
 }
+
+typedef unsigned int Value_23ED58 __attribute__((mode(TI)));
+extern s32 func_0028F068(s32, s32, s32);
+
+void func_0023ED58(char* self, Value_23ED58 value)
+{
+    if (*(char**)(self + 0xD8) != 0) {
+        char* state = *(char**)(self + 0x48);
+        if (*(s32*)(state + 0x90) == 0 && *(s16*)(state + 0x98) != 2)
+            func_0028F068((s32)self, (s32)state, 1);
+        *(Value_23ED58*)(*(char**)(self + 0xD8) + 0x80) = value;
+        func_0023E228(self);
+    }
+}
