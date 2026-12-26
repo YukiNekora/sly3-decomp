@@ -518,3 +518,23 @@ void func_001F4A80(u8* self)
     if (!func_001A91D8(D_0036E740 + index * 0x11C0))
         func_00165B28((s32*)&D_00475480);
 }
+
+struct Dispatch_1F6798 {
+    u8 pad[0x280];
+    s16 adjustment;
+    u16 pad1;
+    void (*reset)(void*, s32);
+};
+
+extern void func_001FC968(void*);
+extern s32 func_0028F068(s32, s32, s32);
+extern f32 D_00325520;
+
+void func_001F6798(u8* self)
+{
+    func_001FC968(self);
+    Dispatch_1F6798* dispatch = *(Dispatch_1F6798**)(self + 0xC);
+    dispatch->reset(self + dispatch->adjustment, 0);
+    *(f32*)(self + 0x168) = D_00325520;
+    func_0028F068((s32)self, *(s32*)(self + 0x4C), 0);
+}

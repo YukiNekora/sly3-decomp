@@ -433,3 +433,20 @@ s32 func_0021C2E0(s32 first, s32 second, s32 base)
     s32 stride = view[1];
     return base + (*(u16*)(record + 4) + stride * D_00348BB0[*(s8*)(record + 2)]);
 }
+
+extern u8 D_0032A691[];
+
+u32 func_0021CA40(const u8* text)
+{
+    u32 hash = 0;
+    while (*text) {
+        u32 ch = *text;
+        u32 folded = ch - 32;
+        ++text;
+        if (!(D_0032A691[ch] & 2)) {
+            folded = ch;
+        }
+        hash = hash * 33 + folded;
+    }
+    return hash;
+}

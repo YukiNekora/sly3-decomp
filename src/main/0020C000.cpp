@@ -268,3 +268,15 @@ void func_0020CD18(u8* self, f32* input)
     *(f32*)(self + 0xF8) = input[2];
     func_0020BC78(self);
 }
+
+extern void func_0023D338(void*);
+extern Quad_0020F798 func_0011D3C0(s32);
+
+void func_0020F7D8(u8* self)
+{
+    func_0023D338(self);
+    if (*(void**)(self + 0x1D4) != 0) {
+        Quad_0020F798 value = func_0011D3C0(*(s32*)(self + 0x4C));
+        func_0012F4F8(*(void**)(self + 0x1D4), value);
+    }
+}
