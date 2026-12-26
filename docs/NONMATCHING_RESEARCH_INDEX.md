@@ -572,3 +572,11 @@ into `src/`.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0024C1E8`](../nonmatching/func_0024C1E8.cpp) | Both source forms differ in loop induction and flag extraction scheduling. Remains unlinked. |
+
+## Copy and selection candidates
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0024BF20`](../nonmatching/func_0024BF20.cpp) | Loop induction and conditional branch scheduling differ. Remains unlinked. |
+| [`func_00250290`](../nonmatching/func_00250290.cpp) | The initial branch and range checks are scheduled differently. Remains unlinked. |
+| [`func_001D2820`](../nonmatching/func_001D2820.cpp) | The copy loop is eight bytes longer and uses different induction registers. Remains unlinked. |
