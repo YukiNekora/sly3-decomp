@@ -538,3 +538,12 @@ void func_001F6798(u8* self)
     *(f32*)(self + 0x168) = D_00325520;
     func_0028F068((s32)self, *(s32*)(self + 0x4C), 0);
 }
+
+extern void func_00259D10(void*);
+void func_001F5C58(u8* self) {
+    func_001F4B00((s32)&D_00475480, *(s32*)(*(u8**)(self + 0x38) + 0x130), (s32)*(u8**)(self + 0x10));
+    func_00259D10(*(u8**)(self + 0x10) + 0x4B0);
+    *(s32*)(*(u8**)(self + 0x10) + 0x164) = *(s32*)(*(u8**)(self + 0x38) + 0x164);
+    if (*(s32*)(*(u8**)(self + 0x10) + 0x11CC) == 3)
+        *(s32*)(*(u8**)(self + 0x10) + 0x1B8) = 1;
+}
