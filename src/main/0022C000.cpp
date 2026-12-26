@@ -404,3 +404,17 @@ void func_0022D3E8(u8* self)
         case 7: func_0013A9E0(self+0x10d0); break;
     }
 }
+
+typedef unsigned int Value_22F2E0 __attribute__((mode(TI)));
+extern void* func_001C9A50(s32);
+extern u8* func_002BF168(void*);
+extern void func_0022EA88(void*, Value_22F2E0, void*, void*, void*, void*, void*);
+
+u8* func_0022F2E0(void* owner, Value_22F2E0 value)
+{
+    u8* result = func_002BF168(func_001C9A50(0x50));
+    func_0022EA88(owner, value, 0, result + 0x20, result + 0x30,
+                  result + 0x44, result + 0x40);
+    *(void**)(result + 0x48) = owner;
+    return result;
+}
