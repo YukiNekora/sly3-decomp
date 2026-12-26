@@ -506,3 +506,15 @@ void func_001F6728(u8* self)
     }
     func_0028F068((s32)self, *(s32*)(self + 0x48), 2);
 }
+
+extern s32 func_001A91D8(void*);
+extern u8 D_0036E740[];
+extern s32 func_00165B28(s32*);
+
+void func_001F4A80(u8* self)
+{
+    s32 index = *(s32*)(self + 0x130);
+    if (index == -1) index = 0;
+    if (!func_001A91D8(D_0036E740 + index * 0x11C0))
+        func_00165B28((s32*)&D_00475480);
+}
