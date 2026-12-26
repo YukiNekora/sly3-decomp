@@ -575,3 +575,14 @@ void* func_00130348(void* a,void* b,void* c,Quad_130 q,Quad_130 r,f32 value)
     func_0028ECE0(a,b,result);
     return result;
 }
+
+extern void func_00167960(f32, void*);
+void func_00130C40(f32 value, u8* self)
+{
+    u8* holder = *(u8**)(self + 0xD0);
+    if (holder) {
+        if (value == 0.0f)
+            value = *(f32*)(*(u8**)holder + 0x118);
+        func_00167960(value, *(u8**)holder);
+    }
+}

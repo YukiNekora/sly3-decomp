@@ -514,3 +514,11 @@ void func_00169A30(u8* self)
         func_002412C8(*(u8**)(self + 0x13C), 0.6f);
     }
 }
+
+extern f32 func_00167FE8(s32);
+extern void func_00168098(f32, s32, f32, s32);
+void func_00168048(f32 value, s32 self, s32 unused, s32 third)
+{
+    f32 current = func_00167FE8(self);
+    func_00168098(current, self, value, third);
+}
