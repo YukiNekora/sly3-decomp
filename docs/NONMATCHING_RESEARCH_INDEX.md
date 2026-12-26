@@ -511,3 +511,6 @@ into `src/`.
   in nine of 30 words as the integer stores move ahead of the float stores.
 - `func_00151C98` — Searches a bounded list. Both regions differ in 22 of 30
   words; the loop uses different registers and scheduling and is one word longer.
+
+- `func_001AFB70` — Selects a state query result. Both regions differ in 12
+  of 27 words because of branch layout and delay slot scheduling.
