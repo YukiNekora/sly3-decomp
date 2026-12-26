@@ -129,8 +129,8 @@ s32 func_001FA5B8(s32 arg0) {
     return arg0 >> 0x10;
 }
 
-s16 func_001FA5C0(s16 arg0) {
-    return arg0;
+s32 func_001FA5C0(s32 arg0) {
+    return (s16)arg0;
 }
 
 void func_001FB3D8(s32 arg0) {
@@ -343,4 +343,14 @@ void func_001FB528(u8* self)
     func_001C85E8();
     if (*(s32*)(self + 0xD4) == 1)
         func_0015DCD0(&D_00475480, self, D_003255A0.value, 0);
+}
+
+extern u8* D_00479AB0;
+
+s32 func_001FA5D0(s32 value)
+{
+    if (func_001FA5C0(value) == -1) return -1;
+    u8* entry = D_00479AB0 + func_001FA5B8(value) * 0x6C;
+    s32 index = func_001FA5C0(value);
+    return *(s32*)(*(u8**)(entry + 0x18) + index * 4);
 }
