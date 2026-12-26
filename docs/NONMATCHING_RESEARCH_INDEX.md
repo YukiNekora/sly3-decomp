@@ -560,3 +560,9 @@ into `src/`.
 | [`func_0023B620`](../nonmatching/func_0023B620.cpp) | US loads the 64-bit mask using a different initial instruction. The field update otherwise follows the retail operations. Remains unlinked. |
 | [`func_00241590`](../nonmatching/func_00241590.cpp) | US loads the 64-bit mask using a different initial instruction. The field update otherwise follows the retail operations. Remains unlinked. |
 | [`func_002415F0`](../nonmatching/func_002415F0.cpp) | US loads the 64-bit mask using a different initial instruction. The field update otherwise follows the retail operations. Remains unlinked. |
+
+## Byte sum candidate
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0021C198`](../nonmatching/func_0021C198.cpp) | The US checksum loop differs in scheduling and initial loads. Remains unlinked. |
