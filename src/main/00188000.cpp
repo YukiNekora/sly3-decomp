@@ -522,3 +522,19 @@ void func_00188118(u8* self, s32 a, s32 key, s32 b, s32 c, s32 d)
         }
     }
 }
+
+extern s32 func_0025E188();
+extern s32 D_00344FC8[];
+extern u8 D_00321AA0[];
+
+s32 func_0018B658(s32 index)
+{
+    s32 slot = func_0025E188();
+    s32 base;
+    if (slot != -1)
+        base = D_00344FC8[slot];
+    else
+        base = (s32)D_00321AA0;
+    if (!base) return 0;
+    return base + index * 0x14;
+}
