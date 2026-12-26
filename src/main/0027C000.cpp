@@ -870,3 +870,20 @@ void func_0027F258(void* self,Quad_27F258 value)
     Quad_27F258 result=func_001C9428(0,self,value);
     func_0027F298(self,result);
 }
+
+struct __attribute__((packed)) Pair_27 { u64 value; };
+extern Pair_27 D_00329460;
+extern void func_001F3B50(u8*);
+void func_0027CBE0(u8* self)
+{
+    func_001F3B50(self);
+    *(Pair_27*)(self + 0x1BC) = D_00329460;
+    *(f32*)(self + 0x1CC) = *(f32*)(self + 0x1C0);
+    *(f32*)(self + 0x1B4) = -1.5f;
+    *(f32*)(self + 0x1B8) = 1.5f;
+    *(f32*)(self + 0x1AC) = -0.7f;
+    *(f32*)(self + 0x1B0) = 0.7f;
+    *(s32*)(self + 0x1DC) = 1;
+    *(s32*)(self + 0x1E4) = 1;
+    *(u8**)(self + 0x1E0) = self;
+}

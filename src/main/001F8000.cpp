@@ -335,3 +335,12 @@ void func_001F8E00(u8* self)
         }
     }
 }
+
+extern void func_001C85E8();
+extern void func_0015DCD0(void*, void*, u64, s32);
+void func_001FB528(u8* self)
+{
+    func_001C85E8();
+    if (*(s32*)(self + 0xD4) == 1)
+        func_0015DCD0(&D_00475480, self, D_003255A0.value, 0);
+}

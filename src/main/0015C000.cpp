@@ -611,3 +611,14 @@ void func_0015CD50(u8* self)
     extern void func_0015BEF8(void*);
     func_0015BEF8(self + 0x120);
 }
+
+extern FlagValue_15 D_00320868;
+extern void func_0015DCD0(void*, void*, u64, s32);
+extern void func_0011B028(void*, void*);
+void func_0015D048(u8* self)
+{
+    if (*(u64*)(self + 0x28) & 0x1000000000000000ULL) {
+        func_0015DCD0(&D_00475480, self, D_00320868.value, 0);
+        func_0011B028((u8*)&D_00475480 + 0x473C, self);
+    }
+}
