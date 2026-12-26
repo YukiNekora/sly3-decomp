@@ -758,3 +758,14 @@ void func_0023ED58(char* self, Value_23ED58 value)
         func_0023E228(self);
     }
 }
+
+extern s32 func_001158A0();
+struct Entries_238508 { u32 pad[2]; void* entries[8]; };
+void func_00238508(Entries_238508* self) {
+    for (u32 i = 0; i < 8; ++i) {
+        s32 request[2];
+        request[0] = func_001158A0();
+        request[1] = 16;
+        self->entries[i] = func_001D2470(request);
+    }
+}
