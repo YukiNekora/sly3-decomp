@@ -466,3 +466,11 @@ void func_001A8F10(u8* self)
     second += secondOffset;
     *(f32*)second = initial;
 }
+
+u32 func_001AACA0(u8* self)
+{
+    switch (*(s32*)(self + 0x19E0)) {
+    case 0: case 1: case 2: case 6: case 10: case 19: return 1;
+    default: return 0;
+    }
+}
