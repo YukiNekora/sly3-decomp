@@ -159,3 +159,14 @@ void func_0028FE20(u8* self, u8* other)
     ((Call)*(u32*)(t + 0x1B4))(self + *(s16*)(t + 0x1B0), other, self + 0x40);
     *(s32*)(self + 0x44) = -1;
 }
+
+u32 func_0028EFD8(u32 value)
+{
+    switch (value) {
+    case 1: case 2: case 3: case 8: case 9:
+    case 10: case 0xb: case 0xc: case 0xd: case 0x12:
+    case 0x13: case 0x14: case 0x15: case 0x16:
+        return 1;
+    default: return 0;
+    }
+}

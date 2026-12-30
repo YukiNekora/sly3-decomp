@@ -1213,3 +1213,14 @@ s32 func_00118CD8(void* ptr, s32 size, void* output)
     }
     return size - remaining;
 }
+
+u32 func_0011BDA8(u16 value)
+{
+    switch (value) {
+    case 0x11a8: case 0x11ab: case 0x11ae: case 0x11af: case 0x11b7:
+    case 0x11b8: case 0x11ba: case 0x11bc: case 0x11bd: case 0x11be:
+    case 0x11bf: case 0x11c0: case 0x11c1: case 0x11c2:
+        return 1;
+    default: return 0;
+    }
+}
