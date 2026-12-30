@@ -26,6 +26,17 @@ void func_0028E8A0(void) {
 
 }
 
+s32 func_0028F010(u32 index)
+{
+    switch (index)
+    {
+    case 0: case 3: case 11: case 13: case 20:
+        return 1;
+    default:
+        return 0;
+    }
+}
+
 s32 func_0028F048(s32 value)
 {
     if (value < 4) {
