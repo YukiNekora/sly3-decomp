@@ -27,7 +27,7 @@ void func_0021D948(void)
     func_0021EE50((s32)&D_0046F7A0);
     func_0021FE08((s32)&D_0046F810);
     func_00220E58(&D_0046FAA0);
-    func_0021EBA8(&D_0046FBE0);
+    func_0021EBA8((u8*)&D_0046FBE0);
     func_00221BA0(&D_0046FC30);
     func_00222868(&D_0046FC90);
     func_001D0BD0(&D_003751D0);
