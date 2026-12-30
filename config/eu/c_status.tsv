@@ -1053,6 +1053,7 @@ func_0011B138	func_0011B138	match
 func_0011B270	func_0011B270	match
 func_0011BBF0	func_0011BBF0	match
 func_0011BD28	func_0011BD28	match
+func_0011BDA8	func_0011BDA8	match	rodata
 func_0011BDF8	func_0011BDF8	match
 func_0011BF30	func_0011BF30	match
 func_0011BF50	func_0011BF50	match
@@ -4789,6 +4790,7 @@ func_0028C2E8	func_0028C988	match
 func_0028C310	func_0028C9B0	match
 func_0028E8A0	func_0028EF40	match
 func_0028E8A8	func_0028EF48	match
+func_0028EFD8	func_0028F678	match	rodata
 func_0028F048	func_0028F6E8	match
 func_0028F958	func_0028FFF8	match
 func_0028FC18	func_002902B8	match
