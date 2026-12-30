@@ -1592,3 +1592,11 @@ The alternate candidate checks use
 - `func_00277640` — The recovered switch differs in 4 of 15 words
   in both regions. GCC emits 60 bytes against retail's 52, and the
   jump table differs. The draft remains unlinked.
+
+## Related signed switch drafts
+
+- `func_001E9FF0` — A signed selector produces a jump table.
+  Both regions differ in 6 of 28 words. The return blocks and table
+  targets still differ from retail.
+- `func_0022CFA8` — The related signed switch also differs in 6 of
+  28 words in both regions. Return-block ordering remains unresolved.
