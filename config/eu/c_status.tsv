@@ -2958,6 +2958,7 @@ func_001D0C08	func_001D0FA8	match
 func_001D0C88	func_001D1028	match
 func_001D0D10	func_001D10B0	match
 func_001D0D30	func_001D10D0	match
+func_001D0D78	func_001D1118	differs	rodata
 func_001D1470	func_001D1810	match
 func_001D1568	func_001D1908	match
 func_001D1648	func_001D19E8	match
