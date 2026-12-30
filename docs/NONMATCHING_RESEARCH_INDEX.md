@@ -1600,3 +1600,9 @@ The alternate candidate checks use
   targets still differ from retail.
 - `func_0022CFA8` — The related signed switch also differs in 6 of
   28 words in both regions. Return-block ordering remains unresolved.
+
+## List traversal draft
+
+- `func_00138C70` — The reconstructed list walk differs in 6 of
+  21 words in US and PAL. The loads and branch-likely instructions
+  are scheduled differently in the traversal. The draft stays unlinked.
