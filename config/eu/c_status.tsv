@@ -4793,6 +4793,7 @@ func_0028C310	func_0028C9B0	match
 func_0028E8A0	func_0028EF40	match
 func_0028E8A8	func_0028EF48	match
 func_0028EFD8	func_0028F678	match	rodata
+func_0028F010	func_0028F6B0	match	rodata
 func_0028F048	func_0028F6E8	match
 func_0028F958	func_0028FFF8	match
 func_0028FC18	func_002902B8	match
