@@ -160,6 +160,17 @@ def absolute_aliases(syms_text):
     return out
 
 
+def retail_local_aliases(placed, data_text):
+    """Keep data references to labels inside code replaced by C functions."""
+    ranges = [(addr, addr + size) for addr, size, *_ in placed]
+    aliases = {}
+    for label in set(re.findall(r"\.L[0-9A-Fa-f]{8}\b", data_text)):
+        addr = int(label[2:], 16)
+        if any(start <= addr < end for start, end in ranges):
+            aliases[label] = "0x%08X" % addr
+    return aliases
+
+
 ALIGN = re.compile(r"^\s*\.align\s+(\d+)", re.M)
 
 
@@ -185,6 +196,8 @@ def layout(ld_script, objects):
     syms = ld_script.with_name("undefined_syms_auto.txt")
     if syms.exists():
         aliases.update(absolute_aliases(syms.read_text()))
+    for data in (ROOT / "asm" / "us" / "data").glob("*.s"):
+        aliases.update(retail_local_aliases(placed, data.read_text()))
     functions = check.load_functions("us")
     order = sorted(functions.items(), key=lambda kv: kv[1][0])
     text_start = order[0][1][0]

@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
@@ -20,6 +21,27 @@ import versions  # noqa: E402
 import inventory  # noqa: E402
 import version_check  # noqa: E402
 import compile as compiler  # noqa: E402
+
+
+class JumpTableTest(unittest.TestCase):
+    def test_local_aliases_only_cover_replaced_code(self):
+        placed = [(0x1000, 0x20, None), (0x2000, 0x10, None)]
+        data = ".word .L00001008, .L00001020, .L00002000, .L00003000"
+        self.assertEqual(c_layout.retail_local_aliases(placed, data),
+                         {".L00001008": "0x00001008", ".L00002000": "0x00002000"})
+
+    def test_table_compares_relocated_targets(self):
+        section = {"name": ".rodata"}
+        func = {"shndx": 3, "value": 8, "size": 24}
+        symbol = {"shndx": 3, "value": 0}
+        obj = SimpleNamespace(
+            contents=lambda _: struct.pack("<II", 12, 20),
+            relocations=lambda _: [(0, check.elf.R_MIPS_32, symbol),
+                                   (4, check.elf.R_MIPS_32, symbol)])
+        image = SimpleNamespace(read_vaddr=lambda addr, size: struct.pack("<II", 0x1004, 0x100C))
+        self.assertTrue(check.jump_table_matches(obj, section, 0, func, 0x1000, image, 0x2000))
+        self.assertFalse(check.jump_table_matches(obj, section, 0, func, 0x1000, image, None))
+        self.assertIsNone(check.jump_table_matches(obj, section, 8, func, 0x1000, image, 0x2000))
 
 
 class CompilerFlagsTest(unittest.TestCase):

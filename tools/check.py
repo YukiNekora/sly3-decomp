@@ -228,6 +228,31 @@ def s16(x):
     return x - 0x10000 if x & 0x8000 else x
 
 
+def jump_table_matches(obj, section, start, func, address, image, retail_address):
+    """Compare a table of relocations into this function with retail's table."""
+    relocs = {offset: (kind, symbol) for offset, kind, symbol in obj.relocations(section["name"])}
+    data = obj.contents(section)
+    expected = bytearray()
+    offset = start
+    while offset in relocs and offset + 4 <= len(data):
+        kind, symbol = relocs[offset]
+        if kind != elf.R_MIPS_32 or symbol["shndx"] != func["shndx"]:
+            break
+        target = symbol["value"] + int.from_bytes(data[offset:offset + 4], "little")
+        if not func["value"] <= target < func["value"] + func["size"]:
+            break
+        expected.extend((address + target - func["value"]).to_bytes(4, "little"))
+        offset += 4
+    if not expected:
+        return None
+    if retail_address is None:
+        return False
+    try:
+        return image.read_vaddr(retail_address, len(expected)) == expected
+    except ValueError:
+        return False
+
+
 def check_function(obj, name, key, resolver, image):
     """A result dict: status EXACT / DIFFER / ERROR, the words, notes."""
     code_sections = {sec["index"] for sec in obj.sections if sec["name"].startswith(".text")}
@@ -300,17 +325,23 @@ def check_function(obj, name, key, resolver, image):
             if in_rodata:
                 # Retail's own constant: read the address retail's hi/lo pair forms and compare the bytes.
                 full = retail_literal_address(retail, his[0] if his else ahead, i, insn)
-                section = obj.contents(obj.sections[rsym["shndx"]])
+                ro_section = obj.sections[rsym["shndx"]]
+                section = obj.contents(ro_section)
                 start = addend + rsym["value"]
-                width = literal_width(insn, section, start)
-                lit = section[start:start + width]
-                try:
-                    theirs = image.read_vaddr(full, len(lit)) if full is not None else None
-                except ValueError:
-                    theirs = None
-                if width <= 0 or theirs != lit or len(lit) != width:
-                    failure = failure or (literal_mismatch(addend, full, i, width) if full is not None else
-                                          "the .rodata address pair at instruction +0x%X is unaligned with retail" % i)
+                table_match = jump_table_matches(obj, ro_section, start, sym, addr, image, full)
+                if table_match is not None:
+                    if not table_match:
+                        failure = failure or "the jump table at instruction +0x%X differs from retail" % i
+                else:
+                    width = literal_width(insn, section, start)
+                    lit = section[start:start + width]
+                    try:
+                        theirs = image.read_vaddr(full, len(lit)) if full is not None else None
+                    except ValueError:
+                        theirs = None
+                    if width <= 0 or theirs != lit or len(lit) != width:
+                        failure = failure or (literal_mismatch(addend, full, i, width) if full is not None else
+                                              "the .rodata address pair at instruction +0x%X is unaligned with retail" % i)
                 uses_rodata = True
                 if full is None:
                     continue
