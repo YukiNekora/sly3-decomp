@@ -1010,3 +1010,17 @@ s32 func_001D5D90(u8* self, u8* event)
     }
     return 0;
 }
+
+u32 func_001D0D78(u8* self)
+{
+    switch (*(u32*)(self + 0x50)) {
+    case 0x1A: case 0x1C: case 0x1F: case 0x22: case 0x23:
+    case 0x27: case 0x29: case 0x2F: case 0x30: case 0x31: case 0x3B:
+        return 1;
+    case 0x1D: case 0x20: case 0x28: case 0x2D:
+        return 2;
+    case 0x1B: case 0x24:
+        return 3;
+    default: return 0;
+    }
+}
