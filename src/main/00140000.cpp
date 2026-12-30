@@ -278,3 +278,17 @@ s32 func_00140628(u8* self)
     default: return func_00156388(self);
     }
 }
+
+u8* func_001400C0(u8* self, u32 value)
+{
+    switch (value) {
+    case 4: return self + 0x1950;
+    case 6: return self + 0x195C;
+    case 10: return self + 0x1968;
+    case 16: return self + 0x1974;
+    case 13: return self + 0x1980;
+    case 8: return self + 0x1998;
+    case 15: return self + 0x198C;
+    default: return 0;
+    }
+}
